@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:ital,wght@0,300..700;1,300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Great+Vibes&family=Montserrat:ital,wght@0,300..700;1,300..700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -45,88 +45,101 @@
 
   --font-sans: var(--app-font-sans);
   --font-serif: var(--app-font-serif);
+  --font-script: var(--app-font-script);
   --font-mono: var(--app-font-mono);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
 }
 
-/* LIGHT MODE */
 :root {
-  --button-outline: rgba(0, 0, 0, 0.1);
-  --badge-outline: rgba(0, 0, 0, 0.05);
-  --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0, 0, 0, 0.03);
-  --elevate-2: rgba(0, 0, 0, 0.08);
-
-  /* Exact Custom Colors */
-  --bg-deep: 0 0% 7%;
-  --bg-base: 0 0% 100%;
-  --bg-card: 40 27% 95%;
-  --bg-input: 36 22% 91%;
-  --accent-base: 0 70% 36%;
-  --accent-hover: 0 65% 48%;
-  --gold: 46 65% 52%;
-  --gold-hover: 38 68% 69%;
-  --border-color: 37 15% 81%;
-  --text-bright: 0 0% 10%;
-  --text-base: 0 0% 18%;
-  --text-muted: 0 0% 42%;
-  --nav-bg: 30 42% 61%;
-
-  /* Shadcn Map */
-  --background: var(--bg-base);
-  --foreground: var(--text-base);
-  --border: var(--border-color);
-  --card: var(--bg-card);
-  --card-foreground: var(--text-base);
-  --card-border: var(--border-color);
-  --popover: var(--bg-card);
-  --popover-foreground: var(--text-base);
-  --popover-border: var(--border-color);
-  --primary: var(--accent-base);
-  --primary-foreground: 0 0% 100%;
-  --secondary: var(--gold);
-  --secondary-foreground: var(--bg-deep);
-  --muted: var(--bg-input);
-  --muted-foreground: var(--text-muted);
-  --accent: var(--gold);
-  --accent-foreground: var(--bg-deep);
-  --destructive: var(--accent-base);
+  --background: 43 30% 96%;
+  --foreground: 20 5% 11%;
+  --card: 43 30% 96%;
+  --card-foreground: 20 5% 11%;
+  --border: 35 25% 80%;
+  --input: 35 20% 88%;
+  --primary: 0 0% 10%;
+  --primary-foreground: 43 30% 96%;
+  --secondary: 43 55% 53%;
+  --secondary-foreground: 20 5% 11%;
+  --muted: 43 30% 92%;
+  --muted-foreground: 0 0% 42%;
+  --accent: 0 72% 35%;
+  --accent-foreground: 43 30% 96%;
+  --destructive: 0 72% 50%;
   --destructive-foreground: 0 0% 100%;
-  --input: var(--bg-input);
-  --ring: var(--gold);
+  --ring: 43 55% 53%;
+  --radius: 0rem;
+  --sidebar: 20 15% 12%;
+  --sidebar-foreground: 43 30% 90%;
+  --sidebar-border: 20 15% 20%;
+  --sidebar-primary: 43 55% 53%;
+  --sidebar-primary-foreground: 20 5% 11%;
+  --sidebar-accent: 20 15% 18%;
+  --sidebar-accent-foreground: 43 30% 90%;
+  --sidebar-ring: 43 55% 53%;
+  --popover: 20 15% 12%;
+  --popover-foreground: 43 30% 90%;
+  --popover-border: 20 15% 20%;
+  --chart-1: 0 72% 35%;
+  --chart-2: 43 55% 53%;
+  --chart-3: 20 5% 11%;
+  --chart-4: 35 25% 80%;
+  --chart-5: 20 15% 12%;
+
+  /* Raw Hex Variables */
+  --gold: #d4af37;
+  --gold-hover: #e5bf7c;
+  --accent-red: #9c1c1c;
+  --accent-red-hover: #c92a2a;
+  --bg-dark: #1a0d00;
+  --bg-darker: #111111;
+  --bg-cream: #f5f0e8;
+  --nav-bg-hex: #1a1208;
 
   --app-font-sans: 'Montserrat', sans-serif;
   --app-font-serif: 'Cinzel', serif;
-  --radius: 0rem; /* Handcrafted medieval feel -> sharper corners */
+  --app-font-script: 'Great Vibes', cursive;
 }
 
-/* Default dark mode - not deeply used here but required to fix scaffold bugs */
 .dark {
-  --background: var(--bg-deep);
-  --foreground: 0 0% 90%;
-  --border: 0 0% 20%;
-  --card: 0 0% 10%;
-  --card-foreground: 0 0% 90%;
-  --card-border: 0 0% 20%;
-  --popover: 0 0% 10%;
-  --popover-foreground: 0 0% 90%;
-  --popover-border: 0 0% 20%;
-  --primary: var(--accent-base);
-  --primary-foreground: 0 0% 100%;
-  --secondary: var(--gold);
-  --secondary-foreground: var(--bg-deep);
-  --muted: 0 0% 15%;
-  --muted-foreground: var(--text-muted);
-  --accent: var(--gold);
-  --accent-foreground: var(--bg-deep);
-  --destructive: var(--accent-base);
+  --background: 20 15% 12%;
+  --foreground: 43 30% 90%;
+  --card: 20 15% 12%;
+  --card-foreground: 43 30% 90%;
+  --border: 20 15% 20%;
+  --input: 20 15% 20%;
+  --primary: 0 0% 10%;
+  --primary-foreground: 43 30% 96%;
+  --secondary: 43 55% 53%;
+  --secondary-foreground: 20 5% 11%;
+  --muted: 20 15% 18%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 0 72% 35%;
+  --accent-foreground: 43 30% 96%;
+  --destructive: 0 72% 50%;
   --destructive-foreground: 0 0% 100%;
-  --input: 0 0% 15%;
-  --ring: var(--gold);
+  --ring: 43 55% 53%;
+  --radius: 0rem;
+  --sidebar: 20 15% 12%;
+  --sidebar-foreground: 43 30% 90%;
+  --sidebar-border: 20 15% 20%;
+  --sidebar-primary: 43 55% 53%;
+  --sidebar-primary-foreground: 20 5% 11%;
+  --sidebar-accent: 20 15% 18%;
+  --sidebar-accent-foreground: 43 30% 90%;
+  --sidebar-ring: 43 55% 53%;
+  --popover: 20 15% 12%;
+  --popover-foreground: 43 30% 90%;
+  --popover-border: 20 15% 20%;
+  --chart-1: 0 72% 35%;
+  --chart-2: 43 55% 53%;
+  --chart-3: 20 5% 11%;
+  --chart-4: 35 25% 80%;
+  --chart-5: 20 15% 12%;
 }
 
 @layer base {
@@ -139,6 +152,6 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif tracking-[1.5px] font-semibold text-[hsl(var(--text-bright))];
+    @apply font-serif;
   }
 }

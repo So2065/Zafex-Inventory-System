@@ -1,90 +1,59 @@
+import React from 'react';
 import { Link } from 'wouter';
+import { Plus } from 'lucide-react';
 import { Product } from '@/data/products';
 import { useToast } from '@/hooks/use-toast';
-import { ShoppingCart } from 'lucide-react';
 
-interface ProductCardProps {
-  product: Product;
-}
-
-export default function ProductCard({ product }: ProductCardProps) {
+export const ProductCard = ({ product }: { product: Product }) => {
   const { toast } = useToast();
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     toast({
-      title: "Added to Cart",
+      title: "Added to cart!",
       description: `${product.name} has been added to your cart.`,
     });
   };
 
-  const formattedPrice = new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(product.price);
-
   return (
-    <Link href={`/shop`} className="group flex flex-col bg-card border border-border shadow-sm hover:shadow-md transition-all duration-300 h-full hover:border-primary/50 relative overflow-hidden">
-      {/* Badges */}
-      <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
-        {product.isNew && (
-          <span className="bg-secondary text-[hsl(var(--bg-deep))] text-[10px] font-serif font-bold uppercase tracking-widest py-1 px-2">
-            New Arrival
-          </span>
-        )}
-        {product.isFeatured && (
-          <span className="bg-primary text-white text-[10px] font-serif font-bold uppercase tracking-widest py-1 px-2">
-            Featured
-          </span>
-        )}
-      </div>
-
-      {/* Image Container */}
-      <div className="relative aspect-[4/5] bg-muted overflow-hidden flex items-center justify-center p-6">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/10 z-0"></div>
-        {product.image ? (
-          <img 
-            src={product.image} 
-            alt={product.name} 
-            className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500 relative z-10 drop-shadow-xl"
-            onError={(e) => {
-              // Fallback to placeholder if image not found
-              (e.target as HTMLImageElement).src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCA4MDAgODAwIj48cmVjdCBmaWxsPSIjZWRlOWUzIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIvPjwvc3ZnPg==';
-            }}
-          />
-        ) : (
-          <div className="w-full h-full bg-input flex items-center justify-center text-muted-foreground relative z-10 font-serif tracking-widest text-sm uppercase">
-            Image Pending
+    <Link href={`/shop/${product.id}`} className="block group w-full" data-testid={`card-product-${product.id}`}>
+      <div className="relative overflow-hidden aspect-[3/4] bg-[#ede9e3]">
+        <img 
+          src={product.image} 
+          alt={product.name} 
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        
+        {/* Badge */}
+        {product.badge && (
+          <div className={`absolute top-0 left-0 px-3 py-1 font-serif text-[10px] uppercase tracking-[1px] z-10 ${
+            product.badge === 'new' ? 'bg-[#1a1a18] text-white' : 'bg-[#d4af37] text-[#1a1a18]'
+          }`}>
+            {product.badge}
           </div>
         )}
-        
-        {/* Quick Add Button - Appears on hover */}
-        <div className="absolute bottom-4 left-4 right-4 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-20">
-          <button 
-            onClick={handleAddToCart}
-            className="w-full bg-primary hover:bg-primary/90 text-white font-serif font-bold tracking-widest text-xs uppercase py-3 flex items-center justify-center gap-2 transition-colors"
-          >
-            <ShoppingCart size={16} />
-            Quick Add
-          </button>
-        </div>
+
+        {/* Hover Add Button */}
+        <button 
+          onClick={handleAddToCart}
+          className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-[#1a1a18] text-white flex items-center justify-center opacity-0 transform translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 z-20 hover:bg-[#d4af37]"
+          aria-label="Add to cart"
+        >
+          <Plus size={20} strokeWidth={2} />
+        </button>
       </div>
 
-      {/* Content */}
-      <div className="p-6 flex flex-col flex-1">
-        <div className="text-[10px] text-muted-foreground font-serif uppercase tracking-[2px] mb-2">
-          {product.category}
-        </div>
-        <h3 className="font-serif font-bold text-base text-foreground leading-snug mb-4 group-hover:text-primary transition-colors line-clamp-2">
+      <div className="bg-white p-4">
+        <h3 className="font-serif text-[14px] text-[#1a1a18] group-hover:text-[#d4af37] transition-colors leading-tight mb-1 truncate">
           {product.name}
         </h3>
-        <div className="mt-auto">
-          <div className="font-sans font-medium text-lg text-foreground">
-            {formattedPrice}
-          </div>
-        </div>
+        <p className="font-sans text-[13px] text-[#1a1a18]">
+          ₹{product.price.toLocaleString('en-IN')}
+        </p>
       </div>
     </Link>
   );
-}
+};
+
+export default ProductCard;

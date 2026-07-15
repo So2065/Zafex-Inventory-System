@@ -1,18 +1,11 @@
-import Header from './Header';
-import Footer from './Footer';
+import React from 'react';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-export default function Layout({ children }: LayoutProps) {
+const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-background text-foreground">
-      <Header />
-      <main className="flex-1 flex flex-col">
-        {children}
-      </main>
-      <Footer />
+    <div className="w-full">
+      {children}
     </div>
   );
-}
+};
+
+export default Layout;
