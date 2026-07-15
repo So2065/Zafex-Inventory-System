@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:ital,wght@0,300..700;1,300..700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-nav-bg: hsl(var(--nav-bg));
+  --color-bg-deep: hsl(var(--bg-deep));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+
+  /* Exact Custom Colors */
+  --bg-deep: 0 0% 7%;
+  --bg-base: 0 0% 100%;
+  --bg-card: 40 27% 95%;
+  --bg-input: 36 22% 91%;
+  --accent-base: 0 70% 36%;
+  --accent-hover: 0 65% 48%;
+  --gold: 46 65% 52%;
+  --gold-hover: 38 68% 69%;
+  --border-color: 37 15% 81%;
+  --text-bright: 0 0% 10%;
+  --text-base: 0 0% 18%;
+  --text-muted: 0 0% 42%;
+  --nav-bg: 30 42% 61%;
+
+  /* Shadcn Map */
+  --background: var(--bg-base);
+  --foreground: var(--text-base);
+  --border: var(--border-color);
+  --card: var(--bg-card);
+  --card-foreground: var(--text-base);
+  --card-border: var(--border-color);
+  --popover: var(--bg-card);
+  --popover-foreground: var(--text-base);
+  --popover-border: var(--border-color);
+  --primary: var(--accent-base);
+  --primary-foreground: 0 0% 100%;
+  --secondary: var(--gold);
+  --secondary-foreground: var(--bg-deep);
+  --muted: var(--bg-input);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--gold);
+  --accent-foreground: var(--bg-deep);
+  --destructive: var(--accent-base);
+  --destructive-foreground: 0 0% 100%;
+  --input: var(--bg-input);
+  --ring: var(--gold);
+
+  --app-font-sans: 'Montserrat', sans-serif;
+  --app-font-serif: 'Cinzel', serif;
+  --radius: 0rem; /* Handcrafted medieval feel -> sharper corners */
+}
+
+/* Default dark mode - not deeply used here but required to fix scaffold bugs */
+.dark {
+  --background: var(--bg-deep);
+  --foreground: 0 0% 90%;
+  --border: 0 0% 20%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 90%;
+  --card-border: 0 0% 20%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 90%;
+  --popover-border: 0 0% 20%;
+  --primary: var(--accent-base);
+  --primary-foreground: 0 0% 100%;
+  --secondary: var(--gold);
+  --secondary-foreground: var(--bg-deep);
+  --muted: 0 0% 15%;
+  --muted-foreground: var(--text-muted);
+  --accent: var(--gold);
+  --accent-foreground: var(--bg-deep);
+  --destructive: var(--accent-base);
+  --destructive-foreground: 0 0% 100%;
+  --input: 0 0% 15%;
+  --ring: var(--gold);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-[1.5px] font-semibold text-[hsl(var(--text-bright))];
+  }
+}
